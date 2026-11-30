@@ -78,10 +78,7 @@ def main():
 Increase `FRAME_COUNT` for faster runs at the cost of smoother output. Lower `FRAME_RATIO` to reduce memory use and inference time. Press `q` to quit the live window.
 
 ## Output
-
 `get_person_info` returns pose estimates paired with each person's distance.
-
-`[describe the return format here, e.g. a list of dicts with keypoints and distance in meters]`
 
 ## Current limitations
 
