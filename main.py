@@ -41,7 +41,9 @@ def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPT
 
             #pull depth data for segment to get distance
             results_2 = result_frame[0].depth.data  # predict on an image
+            #call segment model
             seg = YOLO("yolo26n-seg.pt")(frame, retina_masks=True, classes=[0])[0]
+
             if seg.masks is not None:
                 for mask, cls,box  in zip(seg.masks.data.bool(), seg.boxes.cls,seg.boxes.xyxy):
                     values = results_2[mask & (results_2 > 0)]  # valid depth pixels inside this mask
@@ -73,6 +75,7 @@ def main():
     CAMERA_PATH= 0
     FRAME_COUNT = 2
     FRAME_RATIO = 360
+
 
     get_person_info(CAMERA_PATH, FRAME_COUNT, FRAME_RATIO, model_pose, model_depth)
 
