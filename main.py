@@ -1,7 +1,7 @@
 import cv2
 from ultralytics import YOLO
 
-def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPTH_MODEL):
+def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPTH_MODEL,SEG_MODEL):
     #VIDEO CONFIG SETTINGSRRR
     CAMERA_PATH = cv2.VideoCapture(CAMERA_PATH)
 
@@ -44,7 +44,7 @@ def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPT
             #pull depth data for segment to get distance
             results_2 = result_frame[0].depth.data  # predict on an image
             #call segment model
-            seg = YOLO("yolo26n-seg.pt")(frame, retina_masks=True, classes=[0])[0]
+            seg = SEG_MODEL(frame, retina_masks=True, classes=[0])[0]
 
             if seg.masks is not None:
                 for mask, cls,box  in zip(seg.masks.data.bool(), seg.boxes.cls,seg.boxes.xyxy):
@@ -72,14 +72,14 @@ def main():
     # Load the model
     model_pose = YOLO("yolo26n-pose.pt")
     model_depth = YOLO("yolo26n-depth.pt")
-
+    model_seg = YOLO("yolo26n-seg.pt")
     #set function config        
     CAMERA_PATH= 0
     FRAME_COUNT = 2
     FRAME_RATIO = 360
 
 
-    get_person_info(CAMERA_PATH, FRAME_COUNT, FRAME_RATIO, model_pose, model_depth)
+    get_person_info(CAMERA_PATH, FRAME_COUNT, FRAME_RATIO, model_pose, model_depth,model_seg)
 
 if __name__ == "__main__":
     main()
