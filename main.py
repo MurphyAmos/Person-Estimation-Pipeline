@@ -2,7 +2,9 @@ import cv2
 from ultralytics import YOLO
 
 def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPTH_MODEL):
-    #VIDEO CONFIG SETTINGS
+    #VIDEO CONFIG SETTINGSRRR
+    CAMERA_PATH = cv2.VideoCapture(CAMERA_PATH)
+
     #get resolution    
     src_width = CAMERA_PATH.get(cv2.CAP_PROP_FRAME_WIDTH)
     src_height = CAMERA_PATH.get(cv2.CAP_PROP_FRAME_HEIGHT)
@@ -34,7 +36,7 @@ def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPT
             # xy = result_1.keypoints.xy  # x and y coordinates
             # xyn = result_1.keypoints.xyn  # normalized
             # kpts = result_1.keypoints.data  # x, y, visibility (if available)
-            result_frame = DEPTH_MODEL(frame)
+            result_frame = DEPTH_MODEL(frame,retina_masks=True)
             #layer models ontop of each other 
             annotated_frame = results_1[0].plot()
             annotated_frame = result_frame[0].plot(img=annotated_frame)
