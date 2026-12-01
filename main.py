@@ -26,7 +26,10 @@ def get_person_info(CAMERA_PATH, FRAME_COUNT, TARGET_FRAME_RATIO,POSE_MODEL,DEPT
             success = CAMERA_PATH.grab()
             if not success:
                 break
+            continue
         success, frame = CAMERA_PATH.read()
+        if not success:
+            break
         #if we get a frame
         if success:
             #resize and call upon models
